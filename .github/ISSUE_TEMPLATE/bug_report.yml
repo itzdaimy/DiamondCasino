@@ -1,0 +1,94 @@
+name: Bug report
+description: Something in Diamond Casino does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Diamond Casino only supports offline story mode. Please check [troubleshooting](https://github.com/itzdaimy/DiamondCasino/blob/main/documentation/troubleshooting.md) first.
+
+  - type: input
+    id: version
+    attributes:
+      label: Diamond Casino version
+      description: "Shown in `vise.log` as `DiamondCasino: loaded, v...`."
+      placeholder: 0.3.0
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: VISE version, game build and runner
+      placeholder: VISE 0.9.10, GTA VI 1.0.2.1, runner name and version
+    validations:
+      required: true
+
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input device
+      multiple: true
+      options:
+        - Keyboard
+        - DualSense or DualSense Edge (USB)
+        - DualSense or DualSense Edge (Bluetooth)
+        - Xbox or other XInput controller
+        - Other controller
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Phone home screen or opening the app
+        - Lobby
+        - Blackjack
+        - Slots
+        - Crash
+        - After closing the app
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: If money is wrong, include your bet, your balance before and after, and the result on screen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the phone and choose Diamond Casino
+        2. Open Blackjack and deal a hand
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: "Every line from `vise.log` that starts with `DiamondCasino:`, plus any errors around them."
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I was playing offline story mode.
+          required: true
+        - label: I searched existing issues for this problem.
+          required: true

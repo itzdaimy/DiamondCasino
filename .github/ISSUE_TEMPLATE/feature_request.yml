@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a new game or an improvement to an existing one.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Diamond Casino is for offline story mode only. Requests for online features, real money, anti-cheat bypasses or anything that affects other players will be closed.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New game
+        - Blackjack
+        - Slots
+        - Crash
+        - Lobby, look or controls
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Diamond Casino do?
+      description: Describe the idea and how you would use it in game. For a new game, include the rules and payouts.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: References
+      description: Screenshots, rules, odds or other apps that have it.

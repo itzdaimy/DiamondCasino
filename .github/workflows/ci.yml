@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'assets/**'
+      - 'LICENSE'
+      - '.github/ISSUE_TEMPLATE/**'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'assets/**'
+      - 'LICENSE'
+      - '.github/ISSUE_TEMPLATE/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake -S . -B build -A x64
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Draw previews
+        run: build/Release/preview.exe build/preview
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v7
+        with:
+          name: DiamondCasino-windows-x64
+          path: bin/DiamondCasino.asi
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload previews
+        uses: actions/upload-artifact@v7
+        with:
+          name: previews
+          path: build/preview/*.png
+          if-no-files-found: error
+          retention-days: 14

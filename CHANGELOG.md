@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to Diamond Casino are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Diamond Casino uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-24
+
+The first version.
+
+### Added
+
+- Diamond Casino app on the phone's home screen, with a lobby that shows your bank balance.
+- Blackjack with hit, stand and double. Six decks, the dealer stands on all 17s and blackjack pays 3 to 2.
+- Slots with three reels, paying up to 100x your bet.
+- Crash with a live multiplier, cash out and the last four rounds.
+- Bets from $100 to $100,000 from your story mode bank account.
+- Rounds finish by themselves when you put the phone away, and are dropped when you load a save.
+- Keyboard and controller support, with DualSense over USB or Bluetooth.
+
+[Unreleased]: https://github.com/itzdaimy/DiamondCasino/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/itzdaimy/DiamondCasino/releases/tag/v0.3.0

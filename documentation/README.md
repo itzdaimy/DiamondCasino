@@ -1,0 +1,13 @@
+# Diamond Casino documentation
+
+## Players
+
+- [Installation](installation.md): requirements, install, update and removal
+- [Playing](playing.md): controls, rules, payouts and what happens to your money
+- [Troubleshooting](troubleshooting.md): log messages, common problems and known limitations
+
+## Contributors
+
+- [Building from source](building.md): build, tests, packaging and project layout
+- [Releasing](releasing.md): versioning, changelog and the release workflow
+- [Contributing](../CONTRIBUTING.md): scope, code style and pull requests
