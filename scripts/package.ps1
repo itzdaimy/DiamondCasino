@@ -11,6 +11,13 @@ if (-not (Test-Path -LiteralPath $plugin)) {
     throw "No build found at $plugin. Build the Release configuration first."
 }
 
+$project = Get-Content -Raw -LiteralPath (Join-Path $root 'CMakeLists.txt')
+$listing = Get-Content -Raw -LiteralPath (Join-Path $root '.gta6mods\mod.yml')
+$gameBuild = [regex]::Match($project, 'CASINO_GAME_BUILD "([^"]+)"').Groups[1].Value
+if (-not $gameBuild -or $listing -notmatch "(?m)^game-version: `"$([regex]::Escape($gameBuild))`"\r?$") {
+    throw "game-version in .gta6mods/mod.yml has to be $gameBuild, like CASINO_GAME_BUILD in CMakeLists.txt"
+}
+
 $output = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($root, $OutputDir))
 $name = "DiamondCasino-$version-windows-x64"
 $staging = Join-Path $output $name

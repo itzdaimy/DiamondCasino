@@ -28,6 +28,7 @@ Diamond Casino adds a casino app to your phone's home screen. It runs on the pho
 - Realistic odds, so the house wins in the end
 - Rounds finish by themselves when you put the phone away
 - Keyboard and controller support, with DualSense over USB or Bluetooth
+- Updates from inside the app, which asks before it installs anything
 
 ## Slots payouts
 
@@ -45,7 +46,7 @@ Exactly two cherries, in any position, give your bet back.
 
 - **Make a separate save first.** Bets are taken from your story mode money, and your next save keeps the result.
 - If you load a save during a round, that round is gone. If you quit the game during a round, you can lose that bet.
-- It only uses in-game money. Nothing in it costs or pays real money, and it has no online features.
+- It only uses in-game money. Nothing in it costs or pays real money, and it has no online play. It only goes online to look for updates, and you can turn that off.
 - It needs GTA VI 1.0.2.1 and VISE 0.9.10, and only works in offline story mode.
 
 The [full rules and odds](https://github.com/itzdaimy/DiamondCasino/blob/main/documentation/playing.md) and the source code are on [GitHub](https://github.com/itzdaimy/DiamondCasino). Found a problem? Open a [bug report](https://github.com/itzdaimy/DiamondCasino/issues/new/choose).

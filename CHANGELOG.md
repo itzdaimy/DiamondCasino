@@ -2,7 +2,11 @@
 
 All notable changes to Diamond Casino are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Diamond Casino uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.1] - 2026-12-24
+
+### Added
+
+- Updates from inside the app. Once per session Diamond Casino asks [GTA 6 Mods](https://gta6mods.site/mod/12) for a newer version, and the next time you open the app it asks whether to update: Update now, Later or Skip this version. Nothing is installed without your OK, and `updates=0` in `plugins/DiamondCasino.ini` turns the check off.
 
 ## [0.3.0] - 2026-12-24
 

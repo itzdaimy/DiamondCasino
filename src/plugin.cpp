@@ -32,7 +32,7 @@ void VISE_CALL on_tick(void*, double)
 bool right_game(vise::Host host)
 {
     vise_target_image_info_v1 target{};
-    return host.target_image(&target) == VISE_OK && vise::view(target.build) == "1.0.2.1";
+    return host.target_image(&target) == VISE_OK && vise::view(target.build) == CASINO_GAME_BUILD;
 }
 
 }
@@ -49,14 +49,14 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* api, vise_plugin_info_v1* info)
 
     const bool in_game = host.has_natives();
     if (in_game && !right_game(host)) {
-        host.log(VISE_LOG_ERROR, "DiamondCasino: needs GTA VI build 1.0.2.1");
+        host.log(VISE_LOG_ERROR, "DiamondCasino: needs GTA VI build " CASINO_GAME_BUILD);
         return VISE_ERR_NOT_SUPPORTED;
     }
     if (const auto status = host.register_tick(on_tick, nullptr, &session.tick); status != VISE_OK)
         return status;
     session.host = host;
     if (in_game)
-        session.app = std::make_unique<casino::App>(host);
+        session.app = std::make_unique<casino::App>(host, CASINO_VERSION, CASINO_GAME_BUILD);
     host.log(VISE_LOG_INFO, in_game ? "DiamondCasino: loaded, v" CASINO_VERSION
                                     : "DiamondCasino: loaded without the game, v" CASINO_VERSION);
     return VISE_OK;

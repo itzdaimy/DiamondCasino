@@ -144,8 +144,36 @@ int main(int count, char** arguments)
         const Card king{13, Suit::spade}, eight{8, Suit::diamond}, nine{9, Suit::heart}, seven{7, Suit::club}, four{4, Suit::spade},
             two{2, Suit::heart}, ace{1, Suit::club}, ten{10, Suit::diamond};
 
-        Casino lobby;
+        const auto answer = [](gta6mods::State state, bool installable, int progress = 0) {
+            gta6mods::Status found;
+            found.state = state;
+            found.can_install = installable;
+            found.progress = progress;
+            std::snprintf(found.version, sizeof(found.version), "0.4.0");
+            std::snprintf(found.error, sizeof(found.error),
+                          "a file of the mod is in use or read-only, it is tried again the next time you start the game");
+            std::snprintf(found.changelog, sizeof(found.changelog), "Added\n\nMines, a new game where you pick tiles and cash out "
+                          "before you hit a mine.\nCrash can cash out by itself at a multiplier you choose.\nSlots shows what every symbol pays.");
+            return found;
+        };
+        using gta6mods::State;
+        Updates updates(vise::Host(&fake.api), "0.3.0", "1.0.2.1", Settings({}));
+        Casino lobby(updates);
         show("lobby.png", lobby, 0);
+        updates.follow(answer(State::available, true));
+        show("lobby-update.png", lobby, 0);
+        lobby.open();
+        show("update.png", lobby, 0);
+        updates.install();
+        updates.follow(answer(State::downloading, true, 42));
+        show("update-loading.png", lobby, 0);
+        updates.follow(answer(State::failed, true));
+        show("update-failed.png", lobby, 0);
+        updates.install();
+        updates.follow(answer(State::ready, true, 100));
+        show("update-installed.png", lobby, 0);
+        updates.follow(answer(State::available, false));
+        show("update-page-only.png", lobby, 0);
         BlackjackTable table;
         show("bet.png", table, 0);
         table.start(deal(500, {nine, king, seven, eight, four}), 1000);

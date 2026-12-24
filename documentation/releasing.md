@@ -54,6 +54,8 @@ Diamond Casino follows [Semantic Versioning](https://semver.org). While the vers
 5. Publishes the GitHub release with the zip, a loose `DiamondCasino.asi` and `SHA256SUMS.txt`.
 6. Updates [Diamond Casino on GTA 6 Mods](https://gta6mods.site/mod/12) with the same zip, the version and its changes.
 
+Players are offered the update inside the app once the last job is done. The app shows the first changes from the changelog, so put the most important ones first and keep them short.
+
 ## GTA 6 Mods
 
 The last job uses the site's [publish action](https://github.com/gta6mods-site/publish) and needs no key. The repository has to be linked once under **Publish from GitHub** on the mod's edit page.
@@ -68,7 +70,7 @@ The `.gta6mods` folder replaces what is on the mod page with every release, so e
 
 The gallery is filled from `assets/branding/cover.png` and `assets/screenshots`, in the order of the **Add the pictures** step in the release workflow. The first picture is the thumbnail, and the site takes up to ten.
 
-Update `game-version` in `mod.yml` when Diamond Casino moves to a new game build.
+When Diamond Casino moves to a new game build, change `CASINO_GAME_BUILD` in `CMakeLists.txt` and `game-version` in `mod.yml`. The app only offers updates for the build it runs on, so packaging stops when the two differ. The site does not know which VISE version a release needs: if it needs a newer one, say so at the top of the changelog.
 
 The site refuses swear words, also inside links, such as a username in a GitHub address.
 

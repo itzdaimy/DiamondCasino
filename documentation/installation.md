@@ -36,11 +36,34 @@ The hash must match the one in the release.
 
 ## Update
 
-Close the game and replace `plugins/DiamondCasino.asi` with the new file.
+Versions after 0.3.0 can update themselves. Once per session Diamond Casino asks [GTA 6 Mods](https://gta6mods.site/mod/12) for the latest version. If there is a newer one for your game build, the app shows it the next time you open it.
+
+| Option | What it does |
+| --- | --- |
+| Update now | Downloads the new version, checks its SHA-256 and puts it in place. It works from your next game start. Back cancels the download. |
+| Later | Goes to the lobby, which keeps an Update button. The app asks again the next time you play. |
+| Skip this version | Stays quiet until an even newer version is out. |
+
+If the site can't offer the file to the app, Update now is missing and the page shows where to download it.
+
+Your previous version is kept in `gta6mods/12/backup` in the game folder, next to `plugins`. To go back, close the game and copy `DiamondCasino.asi` from `gta6mods/12/backup/<version>/plugins` over `plugins/DiamondCasino.asi`.
+
+To update by hand, close the game and replace `plugins/DiamondCasino.asi` with the new file.
+
+### Turn updates off
+
+The settings are in `plugins/DiamondCasino.ini`, which is made the first time the game starts with the plugin. Changes work from the next game start.
+
+| Setting | Values |
+| --- | --- |
+| `updates` | `1` looks for updates, `0` never connects to the internet |
+| `skip_update` | The version you skipped. Empty it to be asked again. |
+
+The check sends Diamond Casino's mod number and version to gta6mods.site and nothing else.
 
 ## Remove
 
-Close the game and delete `plugins/DiamondCasino.asi`. Diamond Casino writes no other files.
+Close the game and delete `plugins/DiamondCasino.asi`. To remove everything, also delete `plugins/DiamondCasino.ini` and the `gta6mods/12` folder.
 
 ## Next steps
 

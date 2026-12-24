@@ -33,11 +33,12 @@ Diamond Casino adds an app to your phone's home screen. It draws on the phone in
 - Realistic odds, so the house wins in the end
 - Rounds finish by themselves when you put the phone away
 - Keyboard and controller support, with DualSense over USB or Bluetooth
+- Updates from inside the app, which asks before it installs anything
 
 > [!WARNING]
 > Bets are taken from your story mode money, and your next save keeps the result. Make a separate save first if you want to be able to go back.
 
-Diamond Casino only uses in-game money. It has no online features and nothing in it costs or pays real money.
+Diamond Casino only uses in-game money, and nothing in it costs or pays real money. It has no online play. The only thing it uses the internet for is its [updates](documentation/installation.md#update), and you can turn those off.
 
 ## Compatibility
 
@@ -92,10 +93,11 @@ Bug reports, ideas and pull requests are welcome. Read the [contributing guide](
 
 - [VISE](https://github.com/letilav0/VISE) by letilav0, the plugin host and SDK
 - vise-trailer and [Palmshift](https://github.com/Piixell/Palmshift), which worked out how to draw on the phone's screen
+- [GTA 6 Mods update SDK](https://github.com/gta6mods-site/sdk), which downloads and installs the updates
 - [phone-kit](https://github.com/dazacode/phone-kit), [PumpDump](https://github.com/cursssed/PumpDump) and [gta6-lastfm](https://github.com/dumpsabfuck/gta6-lastfm), which documented it and showed how to do it safely
 
 ## License
 
-Diamond Casino is released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for the VISE SDK.
+Diamond Casino is released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for the VISE SDK, the update SDK and miniz.
 
 Diamond Casino is a fan project. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto is a trademark of Take-Two Interactive.

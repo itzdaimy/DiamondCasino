@@ -4,6 +4,11 @@
 
 namespace casino {
 
+App::App(vise::Host host, const char* version, const char* game_build)
+    : host(host), game(host), bank(host), updates(host, version, game_build, Settings(Settings::place()))
+{
+}
+
 void App::log(std::string_view message, vise_log_level_t level) const
 {
     host.log(level, "DiamondCasino: " + std::string(message));
@@ -11,6 +16,7 @@ void App::log(std::string_view message, vise_log_level_t level) const
 
 void App::tick(std::uint64_t now)
 {
+    updates.poll();
     const auto ui = Ui::connect();
     if (ui) {
         prepare(*ui, now);

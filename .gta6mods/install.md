@@ -15,9 +15,13 @@ Make a separate save before you play if you want to be able to go back.
 | Select | Enter | Cross, A |
 | Back | Backspace | Circle, B |
 
-## Update or remove
+## Update
 
-Close the game, then replace or delete `plugins/DiamondCasino.asi`.
+The app tells you when there is a new version. Choose **Update now** and restart the game. Versions up to 0.3.0 can't do this yet, so close the game and replace `plugins/DiamondCasino.asi` yourself.
+
+## Remove
+
+Close the game, then delete `plugins/DiamondCasino.asi` and `plugins/DiamondCasino.ini`.
 
 ## Not working?
 

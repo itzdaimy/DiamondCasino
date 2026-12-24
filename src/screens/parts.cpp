@@ -23,10 +23,10 @@ void draw_box(Canvas& canvas, float x, float y, float w, float h, bool selected)
         canvas.panel(x, y, w, h, 20, colors::card);
 }
 
-void draw_button(Canvas& canvas, float x, float w, std::string_view label, bool selected, bool enabled)
+void draw_button(Canvas& canvas, float x, float w, std::string_view label, bool selected, bool enabled, float y)
 {
-    draw_box(canvas, x, 1061, w, 113, selected && enabled);
-    canvas.text(label, x + w / 2, 1117, {.bold = true, .color = enabled ? colors::text : colors::muted, .align = Align::center});
+    draw_box(canvas, x, y, w, 113, selected && enabled);
+    canvas.text(label, x + w / 2, y + 56, {.bold = true, .color = enabled ? colors::text : colors::muted, .align = Align::center});
 }
 
 void draw_band(Canvas& canvas, std::string_view left, std::string_view right, Color background, Color ink)

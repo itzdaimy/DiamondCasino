@@ -5,7 +5,8 @@
 - Windows 10 or 11, x64
 - Visual Studio 2022 or newer with the **Desktop development with C++** workload and a Windows SDK
 - CMake 3.24 or newer
-- Internet access on the first configure, to download the VISE SDK
+- Git
+- Internet access on the first configure, to download the VISE SDK and the update SDK
 
 ## Build
 
@@ -31,6 +32,10 @@ cmake -S . -B build -A x64 "-DVISE_SDK_ARCHIVE=C:/path/to/VISE-Developer-SDK-0.9
 
 The archive must match the pinned hash.
 
+### GTA 6 Mods SDK
+
+The updater uses the [GTA 6 Mods update SDK](https://github.com/gta6mods-site/sdk). CMake fetches it with Git, pinned to a commit in `CMakeLists.txt`. To build without internet access, point CMake at a copy with `-DFETCHCONTENT_SOURCE_DIR_GTA6MODS=C:/path/to/sdk`.
+
 ## Tests
 
 All tests run offline, without the game.
@@ -41,6 +46,7 @@ All tests run offline, without the game.
 | `handset` | Putting the app on the phone and giving the screen back, against a simulated game |
 | `buttons` | DualSense USB and Bluetooth report parsing, and single presses |
 | `games` | Rules and odds of every game, and that every bet and payout is booked exactly once |
+| `updates` | What the app shows and remembers for every answer from the update SDK |
 
 ## Previews
 
@@ -72,6 +78,7 @@ The zip, a loose `DiamondCasino.asi` and `SHA256SUMS.txt` are written to `bin/di
 | `src/screens` | The lobby and one screen per game, on a shared bet panel |
 | `src/game` | Calls into the game, the bank and VISE's phone functions |
 | `src/phone` | Drawing on the phone in the character's hand, controllers and blocked buttons |
+| `src/update` | The update check on top of the GTA 6 Mods SDK, and the settings file |
 | `src/draw` | Shapes, symbols, text and colors |
 | `tests` | Offline tests and the preview tool |
 

@@ -46,6 +46,7 @@ public:
     void outlined(float x, float y, float w, float h, float radius, Color line, Color inside);
     void shape(Shape shape, float x, float y, float size, Color color);
     void text(std::string_view words, float x, float middle, const Style& style = {});
+    std::vector<std::string_view> wrap(std::string_view words, float room, const Style& style = {}) const;
 
     void clip(float top, float bottom);
     void unclip() { clip(0, height); }

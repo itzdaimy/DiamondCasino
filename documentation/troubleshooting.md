@@ -18,6 +18,13 @@ Most problems show up in `vise.log`. Every Diamond Casino message starts with `D
 | `paid out $…, still owes $…` | The account was full, so part of the payout waits. | Spend some money and keep playing. |
 | `a save was loaded, the round is dropped` | A save was loaded during a round. | Nothing. |
 | `dropped a payout of $… from before the save was loaded` | A payout was still waiting when a save was loaded. | Nothing. Your money is what the save says. |
+| `up to date` | The update check found nothing newer. | Nothing. |
+| `update … is available` | There is a newer version. | Open the app to see it. |
+| `update … is available on the mod page only` | There is a newer version, but the site can't offer the file to the app. | Download it from [GTA 6 Mods](https://gta6mods.site/mod/12). |
+| `update … is for another game build, not offered` | The newest version needs a different game build. | Update the game first, or wait for a matching version. |
+| `update check failed, …` | gta6mods.site could not be reached or gave an error. | Check your connection. It tries again next session. |
+| `installed …, restart the game to use it` | The update is in place. | Restart the game. |
+| `update … was not installed, …` | The download failed, or `DiamondCasino.asi` could not be replaced. | Choose Try again. Make sure `plugins` is writable and no antivirus blocks the game. |
 | `stopped, …` | Something went wrong and the app turned itself off. | Restart the game and report it with the message. |
 
 ## Common problems
@@ -33,6 +40,8 @@ Most problems show up in `vise.log`. Every Diamond Casino message starts with `D
 **"The bank didn't answer".** The game did not accept the bet within two seconds, and no money was taken. Try again.
 
 **The balance is lower than in another part of the game.** The app only shows BuckMe, because that is the only account it can bet from.
+
+**An update broke something.** Put the [previous version](installation.md#update) back, choose Skip this version the next time the app asks, and report the problem.
 
 ## Known limitations
 

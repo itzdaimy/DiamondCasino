@@ -136,4 +136,31 @@ void Canvas::text(std::string_view words, float x, float middle, const Style& st
     }
 }
 
+std::vector<std::string_view> Canvas::wrap(std::string_view words, float room, const Style& style) const
+{
+    std::vector<std::string_view> lines;
+    const auto* face = font ? pick(*font, style) : nullptr;
+    if (!face)
+        return lines;
+    std::size_t start = 0, space = 0;
+    float used = 0, last_word = 0;
+    for (std::size_t i = 0; i < words.size(); ++i) {
+        const auto* glyph = find(*face, words[i]);
+        const float step = glyph ? glyph->advance * style.size / face->size : 0;
+        used += step;
+        last_word += step;
+        if (words[i] == ' ') {
+            space = i;
+            last_word = 0;
+        } else if (used > room && space > start) {
+            lines.push_back(words.substr(start, space - start));
+            start = space + 1;
+            used = last_word;
+        }
+    }
+    if (start < words.size())
+        lines.push_back(words.substr(start));
+    return lines;
+}
+
 }

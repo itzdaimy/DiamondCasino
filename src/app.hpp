@@ -14,7 +14,7 @@ namespace casino {
 
 class App {
 public:
-    explicit App(vise::Host host) : host(host), game(host), bank(host) {}
+    App(vise::Host host, const char* version, const char* game_build);
     void tick(std::uint64_t now);
 
 private:
@@ -34,7 +34,8 @@ private:
     Controller controller;
     Buttons buttons;
     Bank bank;
-    Casino casino;
+    Updates updates;
+    Casino casino{updates};
     State state = State::closed;
     std::optional<Texture> icon;
     std::optional<Texture> sheet;
