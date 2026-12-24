@@ -51,7 +51,7 @@ Diamond Casino checks the game build at startup and does not load on anything el
 
 ## Install
 
-1. Download `DiamondCasino-<version>-windows-x64.zip` from the [latest release](https://github.com/itzdaimy/DiamondCasino/releases/latest).
+1. Download `DiamondCasino-<version>-windows-x64.zip` from the [latest release](https://github.com/itzdaimy/DiamondCasino/releases/latest) or from [GTA 6 Mods](https://gta6mods.site/mod/12).
 2. Close the game and copy `DiamondCasino.asi` into your VISE `plugins` folder.
 3. Load story mode, open the phone and choose **Diamond Casino**. It can be on the second page of the home screen.
 

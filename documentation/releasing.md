@@ -52,6 +52,27 @@ Diamond Casino follows [Semantic Versioning](https://semver.org). While the vers
 3. Packages `DiamondCasino-<version>-windows-x64.zip` with `DiamondCasino.asi`, `INSTALL.md`, `PLAYING.md`, `CHANGELOG.md`, `LICENSE.txt` and `THIRD_PARTY_NOTICES.md`.
 4. Writes release notes from the version's changelog section, install steps and SHA-256 hashes.
 5. Publishes the GitHub release with the zip, a loose `DiamondCasino.asi` and `SHA256SUMS.txt`.
+6. Updates [Diamond Casino on GTA 6 Mods](https://gta6mods.site/mod/12) with the same zip, the version and its changes.
+
+## GTA 6 Mods
+
+The last job uses the site's [publish action](https://github.com/gta6mods-site/publish) and needs no key. The repository has to be linked once under **Publish from GitHub** on the mod's edit page.
+
+The `.gta6mods` folder replaces what is on the mod page with every release, so edit the page here:
+
+| File | What it holds |
+| --- | --- |
+| `mod.yml` | The mod number, name, category, tags and game build |
+| `description.md` | The description, up to 15,000 characters. Images need a full `https` address. |
+| `install.md` | The installation guide |
+
+The gallery is filled from `assets/branding/cover.png` and `assets/screenshots`, in the order of the **Add the pictures** step in the release workflow. The first picture is the thumbnail, and the site takes up to ten.
+
+Update `game-version` in `mod.yml` when Diamond Casino moves to a new game build.
+
+The site refuses swear words, also inside links, such as a username in a GitHub address.
+
+If only this job fails, the GitHub release is already out. Fix the cause and choose **Re-run failed jobs**.
 
 ## Fixing a failed release
 

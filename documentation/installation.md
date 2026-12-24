@@ -16,7 +16,7 @@ Diamond Casino checks the game build when it loads. On any other build it does n
 
 ## Install
 
-1. Download `DiamondCasino-<version>-windows-x64.zip` from the [latest release](https://github.com/itzdaimy/DiamondCasino/releases/latest).
+1. Download `DiamondCasino-<version>-windows-x64.zip` from the [latest release](https://github.com/itzdaimy/DiamondCasino/releases/latest) or from [GTA 6 Mods](https://gta6mods.site/mod/12).
 2. Close the game.
 3. Extract the zip and copy `DiamondCasino.asi` into the `plugins` folder that VISE loads plugins from. That is the folder that already holds other `.asi` plugins such as `vise-menu.asi`. With Vodka it is next to `vodka.exe`.
 4. Make a separate save if you want to be able to go back. The casino uses your story mode money.

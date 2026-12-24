@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 30
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -66,3 +68,53 @@ jobs:
             --title "Diamond Casino $env:VERSION" `
             --notes-file bin/dist/release-notes.md `
             --verify-tag
+
+  gta6mods:
+    name: Update GTA 6 Mods
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check the mod number
+        id: listing
+        run: |
+          if grep -qE '^mod: *[0-9]+ *$' .gta6mods/mod.yml; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::warning::Not published on GTA 6 Mods. Fill in the mod number in .gta6mods/mod.yml first.'
+          fi
+
+      - name: Get the release
+        if: steps.listing.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$TAG" --pattern 'DiamondCasino-*-windows-x64.zip' --dir dist
+          gh release view "$TAG" --json body --jq '.body | split("\n## Install")[0]' > .gta6mods/changelog.md
+
+      - name: Add the pictures
+        if: steps.listing.outputs.ready == 'true'
+        run: |
+          mkdir -p .gta6mods/images
+          cp assets/branding/cover.png .gta6mods/images/1-cover.png
+          cp assets/screenshots/lobby.jpg .gta6mods/images/2-lobby.jpg
+          cp assets/screenshots/blackjack.jpg .gta6mods/images/3-blackjack.jpg
+          cp assets/screenshots/slots.jpg .gta6mods/images/4-slots.jpg
+          cp assets/screenshots/crash.jpg .gta6mods/images/5-crash.jpg
+
+      - name: Publish
+        if: steps.listing.outputs.ready == 'true'
+        uses: gta6mods-site/publish@v1
+        with:
+          file: dist/DiamondCasino-*-windows-x64.zip
+          version: ${{ needs.release.outputs.version }}
