@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/diamond-casino.png" alt="Diamond Casino icon" width="128">
+  <img src="assets/branding/social.png" alt="Diamond Casino, on your phone in GTA VI story mode" width="840">
 </p>
 
 <h1 align="center">Diamond Casino</h1>
