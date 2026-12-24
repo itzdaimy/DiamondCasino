@@ -40,26 +40,30 @@ int main()
     FakeBank fake;
     const vise::Host host(&fake.api);
     Bank bank(host);
-    const auto session = [&] { return Updates(host, "0.3.0", "1.0.2.1", Settings(file)); };
+    const auto session = [&](Settings& settings) { return Updates(host, "0.3.0", "1.0.2.1", settings); };
 
     {
-        auto updates = session();
+        Settings settings(file);
+        auto updates = session(settings);
         updates.follow(answer(State::failed, ""));
         expect(updates.stage() == Stage::none && !updates.ask(), "a failed check stays quiet");
         updates.follow(answer(State::available, "0.4.0"));
         expect(updates.changes() == std::vector<std::string>{"Mines", "It's faster"}, "the changes are readable");
-        Casino casino(updates);
+        expect(updates.unseen(), "a new version puts a dot on the icon");
+        Casino casino(updates, settings);
         casino.open();
+        expect(!updates.unseen(), "the dot goes away once you have seen it");
         casino.press(Button::back, bank, 0);
         expect(updates.waiting() && !updates.ask(), "later asks once per session");
-        for (int i = 0; i < 3; ++i)
+        for (int i = 0; i < 5; ++i)
             casino.press(Button::down, bank, 0);
         casino.press(Button::select, bank, 0);
         casino.press(Button::select, bank, 0);
         expect(updates.stage() == Stage::loading, "the lobby button leads to the update");
     }
     {
-        auto updates = session();
+        Settings settings(file);
+        auto updates = session(settings);
         updates.follow(answer(State::available, "0.4.0"));
         updates.install();
         updates.follow(answer(State::downloading, "0.4.0", 40));
@@ -76,13 +80,15 @@ int main()
         expect(updates.stage() == Stage::installed && !updates.waiting(), "the update is installed");
     }
     {
-        auto updates = session();
+        Settings settings(file);
+        auto updates = session(settings);
         updates.follow(answer(State::available, "0.4.0"));
         updates.skip();
         expect(!updates.ask(), "a skipped version stays quiet");
     }
     {
-        auto updates = session();
+        Settings settings(file);
+        auto updates = session(settings);
         updates.follow(answer(State::available, "0.4.0"));
         expect(!updates.ask() && !updates.waiting(), "a skipped version is remembered");
         updates.follow(answer(State::checking, ""));
@@ -93,6 +99,21 @@ int main()
         updates.follow(answer(State::checking, ""));
         updates.follow(answer(State::available, "0.5.0"));
         expect(updates.ask(), "a newer version asks again");
+    }
+    {
+        Settings settings(file);
+        MinesTable first(settings);
+        bank.update(0);
+        for (auto button : {Button::up, Button::right, Button::up, Button::right, Button::select, Button::select})
+            first.press(button, bank, 0);
+        for (std::uint64_t now = 0; now < 200; now += 16) {
+            bank.update(now);
+            first.update(bank, now);
+        }
+        expect(first.playing() && first.current()->stake() == 1000, "a round with another bet");
+        const Settings later(file);
+        expect(later.number(L"bet_mines", 0) == 1000 && later.number(L"mines", 0) == 5, "the last bet is remembered");
+        expect(later.number(L"bet_slots", 0) == 0 && later.updates() && later.skipped() == "0.4.0", "the other settings stay");
     }
     std::filesystem::remove(file);
     std::puts("updates: ok");

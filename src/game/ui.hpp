@@ -7,6 +7,11 @@
 
 namespace casino {
 
+struct Save {
+    std::uint64_t number = 0;
+    std::string stats;
+};
+
 class Ui {
 public:
     static std::optional<Ui> connect();
@@ -16,8 +21,10 @@ public:
     bool launched(std::uint32_t app) const;
     bool focused(std::uint32_t app) const;
     bool phone_open() const;
-    std::optional<std::uint64_t> save() const;
+    std::optional<Save> save() const;
+    bool keep(const Save& save) const;
     void claim_phone(std::uint32_t app, bool claimed) const;
+    void dot(std::uint32_t app, bool shown) const;
     vise_status_t font(const vise_gameui_atlas*& atlas, std::string& reason) const;
 
 private:

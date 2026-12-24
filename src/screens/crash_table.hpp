@@ -11,6 +11,8 @@ namespace casino {
 
 class CrashTable : public Table {
 public:
+    explicit CrashTable(Settings& settings) : panel(settings, L"bet_crash") {}
+
     bool press(Button button, const Bank& bank, std::uint64_t now) override;
     void update(Bank& bank, std::uint64_t now) override;
     void leave(Bank& bank) override;

@@ -49,6 +49,17 @@ void Settings::set_skipped(const std::string& version)
     write(L"skip_update", std::wstring(version.begin(), version.end()));
 }
 
+int Settings::number(const wchar_t* key, int fallback) const
+{
+    return file.empty() ? fallback : static_cast<int>(GetPrivateProfileIntW(section, key, fallback, file.c_str()));
+}
+
+void Settings::remember(const wchar_t* key, int value) const
+{
+    if (number(key, -1) != value)
+        write(key, std::to_wstring(value));
+}
+
 void Settings::write(const wchar_t* key, const std::wstring& value) const
 {
     if (!file.empty())

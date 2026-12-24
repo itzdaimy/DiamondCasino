@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(DiamondCasino VERSION 0.3.1 LANGUAGES CXX)
+project(DiamondCasino VERSION 0.4.0 LANGUAGES CXX)
 
 if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "DiamondCasino requires Windows x64. Configure Visual Studio with -A x64.")
@@ -31,10 +31,12 @@ add_library(casino STATIC
     src/draw/artwork.cpp
     src/draw/canvas.cpp
     src/game/bank.cpp
+    src/game/stats.cpp
     src/game/ui.cpp
     src/games/blackjack.cpp
     src/games/cards.cpp
     src/games/crash.cpp
+    src/games/mines.cpp
     src/games/slots.cpp
     src/phone/buttons.cpp
     src/phone/controller.cpp
@@ -44,8 +46,10 @@ add_library(casino STATIC
     src/screens/blackjack_table.cpp
     src/screens/casino.cpp
     src/screens/crash_table.cpp
+    src/screens/mines_table.cpp
     src/screens/parts.cpp
     src/screens/slots_table.cpp
+    src/screens/stats_page.cpp
     src/screens/update_page.cpp
     src/update/settings.cpp
     src/update/updates.cpp

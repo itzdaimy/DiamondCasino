@@ -2,6 +2,7 @@
 #include "screens/parts.hpp"
 
 #include <algorithm>
+#include <cmath>
 
 namespace casino {
 
@@ -12,11 +13,18 @@ struct Entry {
     std::string_view name, about, detail;
 };
 
-constexpr std::array<Entry, 3> games = {{
+constexpr std::array<Entry, 5> entries = {{
     {Shape::spade, "Blackjack", "Beat the dealer", "3 to 2"},
-    {Shape::reels, "Slots", "Three reels", "Up to 100x"},
+    {Shape::reels, "Slots", "Three reels", "100x + jackpot"},
     {Shape::rise, "Crash", "Cash out in time", "Up to 1,000x"},
+    {Shape::mine, "Mines", "Find the diamonds", "1 to 10 mines"},
+    {Shape::bars, "Stats", "Your bets and wins", ""},
 }};
+
+constexpr float list_top = 150;
+constexpr float first_card = 232;
+constexpr float card_height = 207;
+constexpr float card_pitch = 227;
 
 }
 
@@ -68,6 +76,24 @@ void Casino::update(Bank& bank, std::uint64_t now)
         each->update(bank, now);
     updating = updating && updates.stage() != Updates::Stage::none;
     selected = std::min(selected, rows() - 1);
+    follow_selection(now);
+}
+
+void Casino::follow_selection(std::uint64_t now)
+{
+    constexpr float peek = 86;
+    const auto count = static_cast<int>(tables.size());
+    if (selected < count) {
+        const float y = first_card + card_pitch * selected;
+        const float most = first_card + card_pitch * (count - 1) + card_height + 32 - list_bottom();
+        scroll_to = std::clamp(scroll_to, y + card_height + peek - list_bottom(), y - peek - list_top);
+        scroll_to = std::clamp(scroll_to, 0.f, most);
+    }
+    const auto passed = static_cast<float>(std::min<std::uint64_t>(now - last, 100));
+    last = now;
+    scroll += (scroll_to - scroll) * (1 - std::exp(-passed / 60));
+    if (std::abs(scroll_to - scroll) < 0.5f)
+        scroll = scroll_to;
 }
 
 void Casino::leave(Bank& bank)
@@ -103,17 +129,19 @@ void Casino::draw_lobby(Canvas& canvas, const Bank& bank) const
     canvas.text("Diamond Casino", 36, 61, {.size = 40, .bold = true});
     draw_balance(canvas, bank, 36, 108, Align::left);
     canvas.shape(Shape::gem, 586, 50, 68, colors::ice);
-    canvas.text("Games", 36, 193, {.color = colors::muted});
-    for (int i = 0; i < static_cast<int>(games.size()); ++i) {
-        const auto& game = games[i];
-        const float y = 232 + i * 227.f;
-        draw_box(canvas, 24, y, 642, 207, i == selected);
-        canvas.shape(game.icon, 56, y + 30, 48, colors::text);
-        canvas.text(game.name, 128, y + 54, {.bold = true});
+    canvas.clip(list_top, list_bottom());
+    canvas.text("Games", 36, 193 - scroll, {.color = colors::muted});
+    for (int i = 0; i < static_cast<int>(entries.size()); ++i) {
+        const auto& entry = entries[i];
+        const float y = first_card + card_pitch * i - scroll;
+        draw_box(canvas, 24, y, 642, card_height, i == selected);
+        canvas.shape(entry.icon, 56, y + 30, 48, colors::text);
+        canvas.text(entry.name, 128, y + 54, {.bold = true});
         canvas.fill(28, y + 104, 634, 2, colors::line);
-        canvas.text(game.about, 56, y + 154, {.color = colors::muted});
-        canvas.text(game.detail, 634, y + 154, {.color = colors::muted, .align = Align::right});
+        canvas.text(entry.about, 56, y + 154, {.color = colors::muted});
+        canvas.text(entry.detail, 634, y + 154, {.color = colors::muted, .align = Align::right});
     }
+    canvas.unclip();
     if (updates.waiting())
         draw_button(canvas, 24, 642, "Update to " + updates.latest(), selected == rows() - 1, true);
 }

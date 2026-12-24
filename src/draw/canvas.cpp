@@ -62,8 +62,9 @@ void Canvas::add(Sprite sprite)
 void Canvas::piece(Shape shape, float x, float y, float w, float h, float u1, float v1, float u2, float v2, Color color)
 {
     const auto from = region(shape);
-    const auto at = [&](int start, float part) { return (start + from.size * part) / sheet_size; };
-    add({sheet, x, y, w, h, at(from.x, u1), at(from.y, v1), at(from.x, u2), at(from.y, v2), color});
+    const auto across = [&](float part) { return (from.x + from.width * part) / sheet_size; };
+    const auto down = [&](float part) { return (from.y + from.height * part) / sheet_size; };
+    add({sheet, x, y, w, h, across(u1), down(v1), across(u2), down(v2), color});
 }
 
 void Canvas::fill(float x, float y, float w, float h, Color color)
@@ -95,6 +96,11 @@ void Canvas::outlined(float x, float y, float w, float h, float radius, Color li
 void Canvas::shape(Shape shape, float x, float y, float size, Color color)
 {
     piece(shape, x, y, size, size, 0, 0, 1, 1, color);
+}
+
+void Canvas::shape(Shape shape, float x, float y, float w, float h, Color color)
+{
+    piece(shape, x, y, w, h, 0, 0, 1, 1, color);
 }
 
 void Canvas::text(std::string_view words, float x, float middle, const Style& style)

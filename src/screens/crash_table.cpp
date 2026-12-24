@@ -8,16 +8,6 @@
 
 namespace casino {
 
-namespace {
-
-std::string times(std::int64_t hundredths)
-{
-    const auto cents = std::to_string(hundredths % 100);
-    return std::to_string(hundredths / 100) + (cents.size() < 2 ? ".0" : ".") + cents + "x";
-}
-
-}
-
 bool CrashTable::press(Button button, const Bank& bank, std::uint64_t now)
 {
     if (button == Button::back && !playing() && !panel.waiting())
@@ -67,7 +57,8 @@ void CrashTable::pay(Bank& bank)
     if (paid || !round->cashed_at())
         return;
     paid = true;
-    bank.pay(round->payout());
+    bank.settle(round->stake(), round->payout());
+    bank.stats().best_crash = std::max(bank.stats().best_crash, *round->cashed_at());
 }
 
 void CrashTable::leave(Bank& bank)

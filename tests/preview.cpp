@@ -142,14 +142,14 @@ int main(int count, char** arguments)
             show(name, table, 20'000);
         };
         const Card king{13, Suit::spade}, eight{8, Suit::diamond}, nine{9, Suit::heart}, seven{7, Suit::club}, four{4, Suit::spade},
-            two{2, Suit::heart}, ace{1, Suit::club}, ten{10, Suit::diamond};
+            two{2, Suit::heart}, three{3, Suit::diamond}, five{5, Suit::spade}, six{6, Suit::heart}, ace{1, Suit::club}, ten{10, Suit::diamond};
 
         const auto answer = [](gta6mods::State state, bool installable, int progress = 0) {
             gta6mods::Status found;
             found.state = state;
             found.can_install = installable;
             found.progress = progress;
-            std::snprintf(found.version, sizeof(found.version), "0.4.0");
+            std::snprintf(found.version, sizeof(found.version), "0.5.0");
             std::snprintf(found.error, sizeof(found.error),
                           "a file of the mod is in use or read-only, it is tried again the next time you start the game");
             std::snprintf(found.changelog, sizeof(found.changelog), "Added\n\nMines, a new game where you pick tiles and cash out "
@@ -157,10 +157,21 @@ int main(int count, char** arguments)
             return found;
         };
         using gta6mods::State;
-        Updates updates(vise::Host(&fake.api), "0.3.0", "1.0.2.1", Settings({}));
-        Casino lobby(updates);
+        Settings settings{std::filesystem::path()};
+        Updates updates(vise::Host(&fake.api), "0.4.0", "1.0.2.1", settings);
+        Casino lobby(updates, settings);
         show("lobby.png", lobby, 0);
+        std::uint64_t lobby_time = 0;
+        const auto go_down = [&](int times) {
+            for (int i = 0; i < times; ++i)
+                lobby.press(Button::down, bank, 0);
+            for (int i = 0; i < 60; ++i)
+                lobby.update(bank, lobby_time += 16);
+        };
+        go_down(4);
+        show("lobby-end.png", lobby, 0);
         updates.follow(answer(State::available, true));
+        go_down(0);
         show("lobby-update.png", lobby, 0);
         lobby.open();
         show("update.png", lobby, 0);
@@ -174,7 +185,7 @@ int main(int count, char** arguments)
         show("update-installed.png", lobby, 0);
         updates.follow(answer(State::available, false));
         show("update-page-only.png", lobby, 0);
-        BlackjackTable table;
+        BlackjackTable table(settings);
         show("bet.png", table, 0);
         table.start(deal(500, {nine, king, seven, eight, four}), 1000);
         show("dealing.png", table, 1470);
@@ -191,18 +202,58 @@ int main(int count, char** arguments)
         table.start(deal(500, {ten, king, eight, eight}), 1000);
         finish(table, "push.png");
 
-        SlotsTable reels;
+        table.start(deal(500, {eight, king, {8, Suit::club}, six, two, three, ace, two, two, three, five, ace, two, four, five}), 1000);
+        show("pair.png", table, 5000);
+        table.split(5000);
+        show("splitting.png", table, 5130);
+        show("split.png", table, 9000);
+        for (std::uint64_t at = 9000; at < 13'000; at += 1000)
+            table.press(Button::select, bank, at);
+        show("split-second.png", table, 14'000);
+        finish(table, "split-done.png");
+
+        MinesTable field(settings);
+        show("mines.png", field, 0);
+        field.press(Button::up, bank, 0);
+        field.press(Button::up, bank, 0);
+        show("mines-pick.png", field, 0);
+        std::uint64_t at = 1000;
+        const auto tap = [&](std::initializer_list<Button> buttons) {
+            for (const auto button : buttons) {
+                field.press(button, bank, at);
+                field.update(bank, at);
+                at += 1000;
+            }
+        };
+        field.start(Mines(500, Mines::Field(0b10000'00000'00100'00000'01000)));
+        tap({Button::left, Button::select, Button::up, Button::select, Button::right});
+        show("mines-playing.png", field, at);
+        tap({Button::down, Button::down, Button::down, Button::down});
+        show("mines-button.png", field, at);
+        tap({Button::select});
+        show("mines-out.png", field, at);
+        field.start(Mines(500, Mines::Field(0b10000'00000'00100'00000'01000)));
+        tap({Button::up, Button::up, Button::select});
+        show("mines-lost.png", field, at);
+
+        bank.stats() = {};
+        show("stats-empty.png", StatsPage(), 0);
+        bank.stats() = {12'345'600, -187'350, 250'000, 100'000};
+        show("stats.png", StatsPage(), 0);
+
+        SlotsTable reels(settings);
+        bank.stats().jackpot = 12'480;
         show("slots.png", reels, 0);
         reels.start(500, {2, 5, 9}, 1000);
         show("spinning.png", reels, 2150);
         reels.leave(bank);
         show("cherries.png", reels, 9000);
-        SlotsTable jackpot;
+        SlotsTable jackpot(settings);
         jackpot.start(500, {0, 0, 0}, 1000);
         jackpot.leave(bank);
         show("jackpot.png", jackpot, 9000);
 
-        CrashTable crash;
+        CrashTable crash(settings);
         show("crash.png", crash, 0);
         std::uint64_t now = 1000;
         const auto play = [&](std::int64_t point, int out, int ticks) {
@@ -229,8 +280,8 @@ int main(int count, char** arguments)
         Canvas shapes({1, 0}, nullptr);
         draw_loading(shapes);
         int place = 0;
-        for (auto shape : {Shape::spade, Shape::heart, Shape::club, Shape::bell, Shape::cherry})
-            shapes.shape(shape, 20 + 130.f * place++, 80, 104, colors::text);
+        for (auto shape : {Shape::spade, Shape::heart, Shape::club, Shape::bell, Shape::cherry, Shape::mine, Shape::bars})
+            shapes.shape(shape, 20 + 94.f * place++, 80, 84, colors::text);
         save(shapes, sheet, letters.picture, folder / "loading.png");
 
         const auto icon = draw_icon();

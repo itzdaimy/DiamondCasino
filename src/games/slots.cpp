@@ -29,4 +29,9 @@ int multiplier(const Stops& stops)
     }
 }
 
+bool jackpot(const Stops& stops)
+{
+    return std::ranges::all_of(stops, [](int stop) { return reel[stop] == diamond; });
+}
+
 }

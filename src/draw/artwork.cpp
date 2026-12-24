@@ -44,6 +44,15 @@ void circle(GraphicsPath& path, float x, float y, float radius)
     path.AddEllipse(x - radius, y - radius, radius * 2, radius * 2);
 }
 
+void rounded(GraphicsPath& path, float across, float down)
+{
+    path.AddArc(0.f, 0.f, across, down, 180, 90);
+    path.AddArc(24 - across, 0.f, across, down, 270, 90);
+    path.AddArc(24 - across, 24 - down, across, down, 0, 90);
+    path.AddArc(0.f, 24 - down, across, down, 90, 90);
+    path.CloseFigure();
+}
+
 void outline(GraphicsPath& path, Shape shape)
 {
     switch (shape) {
@@ -126,14 +135,31 @@ void outline(GraphicsPath& path, Shape shape)
         circle(path, 16.8f, 13.6f, 4.7f);
         polygon(path, {{10.5f, 9}, {13.5f, 9}, {13.5f, 16}, {15, 22}, {9, 22}, {10.5f, 16}});
         break;
+    case Shape::card:
+        rounded(path, 24 * 32 / 156.f, 24 * 32 / 220.f);
+        break;
+    case Shape::tile:
+        rounded(path, 24 * 32 / 100.f, 24 * 32 / 100.f);
+        break;
+    case Shape::mine:
+        circle(path, 12, 12, 6.5f);
+        polygon(path, {{11, 1.5f}, {13, 1.5f}, {13, 22.5f}, {11, 22.5f}});
+        polygon(path, {{1.5f, 11}, {22.5f, 11}, {22.5f, 13}, {1.5f, 13}});
+        polygon(path, {{5.3f, 3.9f}, {20.1f, 18.7f}, {18.7f, 20.1f}, {3.9f, 5.3f}});
+        polygon(path, {{18.7f, 3.9f}, {20.1f, 5.3f}, {5.3f, 20.1f}, {3.9f, 18.7f}});
+        break;
+    case Shape::bars:
+        for (const auto& [x, y] : {std::pair{3.f, 13.f}, {9.75f, 8.f}, {16.5f, 3.f}})
+            path.AddRectangle(Gdiplus::RectF(x, y, 4.5f, 21 - y));
+        break;
     }
 }
 
-void paint(Gdiplus::Graphics& graphics, Shape shape, float x, float y, float size, Color color)
+void paint(Gdiplus::Graphics& graphics, Shape shape, float x, float y, float width, float height, Color color)
 {
     GraphicsPath path(Gdiplus::FillModeWinding);
     outline(path, shape);
-    Gdiplus::Matrix place(size / 24, 0, 0, size / 24, x, y);
+    Gdiplus::Matrix place(width / 24, 0, 0, height / 24, x, y);
     path.Transform(&place);
     const Gdiplus::SolidBrush brush(Gdiplus::Color(color.a, color.r, color.g, color.b));
     graphics.FillPath(&brush, &path);
@@ -178,9 +204,11 @@ Picture draw_sheet()
         smooth(graphics);
         for (auto shape : {Shape::block, Shape::disc, Shape::gem, Shape::spade, Shape::heart, Shape::club, Shape::diamond,
                            Shape::left, Shape::right, Shape::reels, Shape::rise,
-                           Shape::bell, Shape::cherry, Shape::dot}) {
-            const auto [x, y, size] = region(shape);
-            paint(graphics, shape, static_cast<float>(x), static_cast<float>(y), static_cast<float>(size), {});
+                           Shape::bell, Shape::cherry, Shape::dot,
+                           Shape::card, Shape::tile, Shape::mine, Shape::bars}) {
+            const auto [x, y, width, height] = region(shape);
+            paint(graphics, shape, static_cast<float>(x), static_cast<float>(y), static_cast<float>(width),
+                  static_cast<float>(height), {});
         }
     }
     auto sheet = copy(bitmap);
@@ -206,7 +234,7 @@ Picture draw_icon()
         const auto ice = colors::ice;
         const Gdiplus::SolidBrush brush(Gdiplus::Color(255, ice.r, ice.g, ice.b));
         graphics.FillPath(&brush, &plate);
-        paint(graphics, Shape::gem, 24, 26, 80, colors::background);
+        paint(graphics, Shape::gem, 24, 26, 80, 80, colors::background);
     }
     return copy(bitmap);
 }

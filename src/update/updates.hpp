@@ -18,11 +18,12 @@ public:
 
     static constexpr std::uint32_t mod = 12;
 
-    Updates(vise::Host host, std::string version, std::string game_build, Settings settings);
+    Updates(vise::Host host, std::string version, std::string game_build, Settings& settings);
 
     void poll();
     void follow(const gta6mods::Status& found);
 
+    bool unseen() const;
     bool ask();
     bool waiting() const;
     void install();
@@ -45,7 +46,7 @@ private:
     vise::Host host;
     std::string version;
     std::string game_build;
-    Settings settings;
+    Settings& settings;
     std::optional<gta6mods::Updater> sdk;
     gta6mods::State state = gta6mods::State::idle;
     Stage step = Stage::none;

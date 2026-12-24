@@ -18,6 +18,7 @@ Most problems show up in `vise.log`. Every Diamond Casino message starts with `D
 | `paid out $…, still owes $…` | The account was full, so part of the payout waits. | Spend some money and keep playing. |
 | `a save was loaded, the round is dropped` | A save was loaded during a round. | Nothing. |
 | `dropped a payout of $… from before the save was loaded` | A payout was still waiting when a save was loaded. | Nothing. Your money is what the save says. |
+| `the stats can't be kept in this save yet` | VISE can't store the stats for this save, for example while it is still loading. | Nothing, it keeps trying. If your stats are gone later, report it. |
 | `up to date` | The update check found nothing newer. | Nothing. |
 | `update … is available` | There is a newer version. | Open the app to see it. |
 | `update … is available on the mod page only` | There is a newer version, but the site can't offer the file to the app. | Download it from [GTA 6 Mods](https://gta6mods.site/mod/12). |
@@ -46,6 +47,7 @@ Most problems show up in `vise.log`. Every Diamond Casino message starts with `D
 ## Known limitations
 
 - Starting a new game from the pause menu during a round does not drop the round.
+- Starting a new game from the pause menu keeps the stats and the jackpot of the old one until you load a save or restart the game.
 - Quitting the game during a round can lose that bet.
 
 ## Reporting a problem

@@ -26,9 +26,11 @@ Diamond Casino adds an app to your phone's home screen. It draws on the phone in
 
 ## Features
 
-- **Blackjack**: six decks, hit, stand and double, blackjack pays 3 to 2
-- **Slots**: three reels, up to 100x your bet
+- **Blackjack**: six decks, hit, stand, double and split, blackjack pays 3 to 2
+- **Slots**: three reels, up to 100x your bet and a jackpot that grows with every spin
 - **Crash**: cash out before the line crashes, up to 1,000x
+- **Mines**: find the diamonds and cash out before you hit a mine
+- Stats that are kept in your story save
 - Bets from $100 to $100,000, straight from your BuckMe account
 - Realistic odds, so the house wins in the end
 - Rounds finish by themselves when you put the phone away

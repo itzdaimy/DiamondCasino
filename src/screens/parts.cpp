@@ -2,6 +2,12 @@
 
 namespace casino {
 
+std::string times(std::int64_t hundredths)
+{
+    const auto cents = std::to_string(hundredths % 100);
+    return std::to_string(hundredths / 100) + (cents.size() < 2 ? ".0" : ".") + cents + "x";
+}
+
 void draw_balance(Canvas& canvas, const Bank& bank, float x, float middle, Align align)
 {
     const auto balance = bank.balance();
@@ -27,6 +33,15 @@ void draw_button(Canvas& canvas, float x, float w, std::string_view label, bool 
 {
     draw_box(canvas, x, y, w, 113, selected && enabled);
     canvas.text(label, x + w / 2, y + 56, {.bold = true, .color = enabled ? colors::text : colors::muted, .align = Align::center});
+}
+
+void draw_picker(Canvas& canvas, float y, std::string_view label, std::string_view value, bool selected, bool lower, bool higher)
+{
+    draw_box(canvas, 24, y, 642, 105, selected);
+    canvas.text(label, 56, y + 52, {.color = colors::muted});
+    canvas.shape(Shape::left, 352, y + 34, 36, lower ? colors::ice : colors::line);
+    canvas.text(value, 494, y + 52, {.bold = true, .align = Align::center});
+    canvas.shape(Shape::right, 600, y + 34, 36, higher ? colors::ice : colors::line);
 }
 
 void draw_band(Canvas& canvas, std::string_view left, std::string_view right, Color background, Color ink)

@@ -45,6 +45,7 @@ public:
     void panel(float x, float y, float w, float h, float radius, Color color);
     void outlined(float x, float y, float w, float h, float radius, Color line, Color inside);
     void shape(Shape shape, float x, float y, float size, Color color);
+    void shape(Shape shape, float x, float y, float w, float h, Color color);
     void text(std::string_view words, float x, float middle, const Style& style = {});
     std::vector<std::string_view> wrap(std::string_view words, float room, const Style& style = {}) const;
 

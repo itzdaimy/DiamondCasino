@@ -23,6 +23,7 @@ private:
     void prepare(const Ui& ui, std::uint64_t now);
     void watch_phone(const Ui& ui);
     void watch_save(const Ui& ui);
+    void keep_stats(const Ui& ui, std::uint64_t now);
     void run(const Ui& ui, std::uint64_t now);
     void close(const Ui* ui, std::string_view why, std::uint64_t now);
     bool finish_closing(std::uint64_t now);
@@ -34,8 +35,9 @@ private:
     Controller controller;
     Buttons buttons;
     Bank bank;
+    Settings settings{Settings::place()};
     Updates updates;
-    Casino casino{updates};
+    Casino casino{updates, settings};
     State state = State::closed;
     std::optional<Texture> icon;
     std::optional<Texture> sheet;
@@ -46,6 +48,10 @@ private:
     std::uint64_t next_font_try = 0;
     std::uint64_t closed_at = 0;
     std::optional<std::uint64_t> save;
+    Stats kept;
+    std::uint64_t next_keep = 0;
+    bool stats_refused = false;
+    std::optional<bool> dotted;
     bool phone_was_open = false;
     bool was_focused = false;
     bool shown = false;

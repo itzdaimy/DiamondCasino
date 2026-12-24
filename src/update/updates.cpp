@@ -54,8 +54,8 @@ std::string sentence(std::string text)
 
 }
 
-Updates::Updates(vise::Host host, std::string version, std::string game_build, Settings settings)
-    : host(host), version(std::move(version)), game_build(std::move(game_build)), settings(std::move(settings))
+Updates::Updates(vise::Host host, std::string version, std::string game_build, Settings& settings)
+    : host(host), version(std::move(version)), game_build(std::move(game_build)), settings(settings)
 {
 }
 
@@ -138,12 +138,16 @@ void Updates::fail(const gta6mods::Status& found)
     log("update " + next + " was not installed, " + found.error, VISE_LOG_WARN);
 }
 
+bool Updates::unseen() const
+{
+    return !asked && (waiting() || step == Stage::installed);
+}
+
 bool Updates::ask()
 {
-    if (asked || (!waiting() && step != Stage::installed))
-        return false;
-    asked = true;
-    return true;
+    const bool asking = unseen();
+    asked = asked || asking;
+    return asking;
 }
 
 bool Updates::waiting() const

@@ -8,6 +8,12 @@
 
 namespace casino {
 
+namespace {
+
+constexpr char save_name[] = "DiamondCasinoStats";
+
+}
+
 std::optional<Ui> Ui::connect()
 {
     using Connect = int(VISE_CALL*)(void*, std::uint32_t);
@@ -61,19 +67,35 @@ bool Ui::phone_open() const
     return api.phone_is_open(api.ctx, &open) == VISE_OK && open;
 }
 
-std::optional<std::uint64_t> Ui::save() const
+std::optional<Save> Ui::save() const
 {
-    std::uint64_t loaded = 0;
+    Save save;
+    char stats[256];
     std::uint32_t size = 0;
     std::int32_t present = 0;
-    if (!api.save_data_get || api.save_data_get(api.ctx, "DiamondCasino", &loaded, nullptr, 0, &size, &present) != VISE_OK)
+    if (!api.save_data_get || api.save_data_get(api.ctx, save_name, &save.number, stats, sizeof(stats), &size, &present) != VISE_OK)
         return std::nullopt;
-    return loaded;
+    if (present == 1)
+        save.stats.assign(stats, size);
+    return save;
+}
+
+bool Ui::keep(const Save& save) const
+{
+    return api.save_data_set && api.save_data_set(api.ctx, save_name, save.number, save.stats.data(),
+                                                  static_cast<std::uint32_t>(save.stats.size())) == VISE_OK;
 }
 
 void Ui::claim_phone(std::uint32_t app, bool claimed) const
 {
     api.phone_overlay_set(api.ctx, app, claimed, "Diamond Casino");
+}
+
+void Ui::dot(std::uint32_t app, bool shown) const
+{
+    constexpr auto needed = offsetof(vise_gameui_api_v1, phone_app_dot) + sizeof(api.phone_app_dot);
+    if (api.size >= needed && api.phone_app_dot)
+        api.phone_app_dot(api.ctx, app, shown);
 }
 
 vise_status_t Ui::font(const vise_gameui_atlas*& atlas, std::string& reason) const

@@ -1,5 +1,7 @@
 #include "game/bank.hpp"
 
+#include <algorithm>
+
 namespace casino {
 
 std::string dollars(std::int64_t amount)
@@ -65,14 +67,20 @@ Bank::Answer Bank::withdraw(std::int64_t amount, std::uint64_t now)
     if (*taken != amount)
         return Answer::refused;
     change(-amount, now);
+    totals.bet += amount;
+    totals.net -= amount;
     log("took a bet of " + dollars(amount));
     return Answer::paid;
 }
 
-void Bank::pay(std::int64_t amount)
+void Bank::settle(std::int64_t stake, std::int64_t payout)
 {
-    owed += amount;
+    if (payout <= 0)
+        return;
+    owed += payout;
     next_payment = 0;
+    totals.net += payout;
+    totals.best_win = std::max(totals.best_win, payout - stake);
 }
 
 void Bank::forget()

@@ -58,6 +58,8 @@ The settings are in `plugins/DiamondCasino.ini`, which is made the first time th
 | --- | --- |
 | `updates` | `1` looks for updates, `0` never connects to the internet |
 | `skip_update` | The version you skipped. Empty it to be asked again. |
+| `bet_blackjack`, `bet_slots`, `bet_crash`, `bet_mines` | Your last bet in each game. The app fills these in. |
+| `mines` | Your last number of mines: 1, 3, 5 or 10. The app fills this in. |
 
 The check sends Diamond Casino's mod number and version to gta6mods.site and nothing else.
 

@@ -5,7 +5,7 @@
 namespace casino {
 
 App::App(vise::Host host, const char* version, const char* game_build)
-    : host(host), game(host), bank(host), updates(host, version, game_build, Settings(Settings::place()))
+    : host(host), game(host), bank(host), updates(host, version, game_build, settings)
 {
 }
 
@@ -24,6 +24,8 @@ void App::tick(std::uint64_t now)
     }
     if (state != State::closed || bank.owes())
         bank.update(now);
+    if (ui)
+        keep_stats(*ui, now);
     if (state == State::closing && finish_closing(now)) {
         state = State::closed;
         log("phone screen given back");
@@ -36,6 +38,10 @@ void App::tick(std::uint64_t now)
     if (!app)
         return;
     watch_phone(*ui);
+    if (dotted != updates.unseen()) {
+        dotted = updates.unseen();
+        ui->dot(app, *dotted);
+    }
     if (state == State::closed && ui->launched(app)) {
         state = State::open;
         shown = false;
@@ -92,13 +98,30 @@ void App::watch_phone(const Ui& ui)
 void App::watch_save(const Ui& ui)
 {
     const auto loaded = ui.save();
-    if (loaded && save && *loaded != *save) {
+    if (!loaded || save == loaded->number)
+        return;
+    if (save) {
         log(casino.playing() ? "a save was loaded, the round is dropped" : "a save was loaded");
         casino.drop();
         bank.forget();
     }
-    if (loaded)
-        save = loaded;
+    save = loaded->number;
+    kept = Stats::from(loaded->stats);
+    bank.stats() = kept;
+}
+
+void App::keep_stats(const Ui& ui, std::uint64_t now)
+{
+    if (!save || bank.stats() == kept || now < next_keep)
+        return;
+    next_keep = now + 1000;
+    if (ui.keep({*save, bank.stats().text()})) {
+        kept = bank.stats();
+        stats_refused = false;
+    } else if (!stats_refused) {
+        stats_refused = true;
+        log("the stats can't be kept in this save yet");
+    }
 }
 
 void App::run(const Ui& ui, std::uint64_t now)
